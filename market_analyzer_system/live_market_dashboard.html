@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Market Analyzer - NIFTY, SENSEX, BANKNIFTY & More</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --buy-color: #10b981;
+            --sell-color: #ef4444;
+            --hold-color: #f59e0b;
+            --accent: #3b82f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--card-bg);
+            padding-bottom: 20px;
+        }
+
+        h1 { margin: 0; font-size: 2rem; color: var(--accent); }
+        p.subtitle { color: var(--text-secondary); margin-top: 5px; }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: opacity 0.2s;
+        }
+
+        button:hover { opacity: 0.9; }
+        button:disabled { background: var(--text-secondary); cursor: not-allowed; }
+
+        .status-bar {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover { transform: translateY(-5px); }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .symbol { font-size: 1.2rem; font-weight: bold; }
+        .price { font-size: 1.1rem; font-weight: 600; }
+        
+        .signal-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .signal-buy { background: rgba(16, 185, 129, 0.2); color: var(--buy-color); border: 1px solid var(--buy-color); }
+        .signal-sell { background: rgba(239, 68, 68, 0.2); color: var(--sell-color); border: 1px solid var(--sell-color); }
+        .signal-hold { background: rgba(245, 158, 11, 0.2); color: var(--hold-color); border: 1px solid var(--hold-color); }
+
+        .indicators {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .indicator-item {
+            background: rgba(0,0,0,0.2);
+            padding: 5px;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .confidence {
+            margin-top: 15px;
+            height: 6px;
+            background: #334155;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .confidence-bar {
+            height: 100%;
+            background: var(--accent);
+            width: 0%;
+            transition: width 1s ease-in-out;
+        }
+
+        .error-msg {
+            color: var(--sell-color);
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 20px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 8px;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>📊 Live Market Analyzer</h1>
+    <p class="subtitle">Real-time Technical Analysis for NIFTY, SENSEX, BANKNIFTY & Commodities</p>
+    <p style="font-size: 0.8rem; color: #64748b; max-width: 600px; margin: 10px auto;">
+        ⚠️ <strong>Disclaimer:</strong> Data is fetched via public proxies and may have delays. 
+        No system guarantees 95% accuracy. This is for educational purposes only. 
+        Always verify with your broker before trading.
+    </p>
+</header>
+
+<div class="controls">
+    <button id="refreshBtn" onclick="fetchMarketData()">🔄 Refresh Data</button>
+    <button onclick="toggleAutoRefresh()" id="autoBtn">⏸️ Pause Auto-Refresh</button>
+</div>
+
+<div class="status-bar" id="statusBar">
+    Ready to fetch data...
+</div>
+
+<div class="grid" id="marketGrid">
+    <!-- Cards will be injected here -->
+</div>
+
+<script>
+    // Configuration
+    const TICKERS = [
+        { symbol: '^NSEI', name: 'NIFTY 50', type: 'Index' },
+        { symbol: '^BSESN', name: 'SENSEX', type: 'Index' },
+        { symbol: '^NSEBANK', name: 'BANK NIFTY', type: 'Index' },
+        { symbol: 'GOLD=F', name: 'Gold Futures', type: 'Commodity' },
+        { symbol: 'SI=F', name: 'Silver Futures', type: 'Commodity' },
+        { symbol: 'CL=F', name: 'Crude Oil', type: 'Commodity' },
+        { symbol: 'NG=F', name: 'Natural Gas', type: 'Commodity' },
+        { symbol: 'BTC-USD', name: 'Bitcoin', type: 'Crypto' },
+        { symbol: 'ETH-USD', name: 'Ethereum', type: 'Crypto' },
+        { symbol: 'RELIANCE.NS', name: 'Reliance Ind', type: 'Stock' },
+        { symbol: 'HDFCBANK.NS', name: 'HDFC Bank', type: 'Stock' },
+        { symbol: 'INFY.NS', name: 'Infosys', type: 'Stock' },
+        { symbol: 'TCS.NS', name: 'TCS', type: 'Stock' },
+        { symbol: 'ICICIBANK.NS', name: 'ICICI Bank', type: 'Stock' },
+        { symbol: 'SBIN.NS', name: 'SBI', type: 'Stock' },
+        { symbol: 'BHARTIARTL.NS', name: 'Airtel', type: 'Stock' },
+        { symbol: 'ITC.NS', name: 'ITC Ltd', type: 'Stock' },
+        { symbol: 'KOTAKBANK.NS', name: 'Kotak Mahindra', type: 'Stock' },
+        { symbol: 'LT.NS', name: 'L&T', type: 'Stock' },
+        { symbol: 'AXISBANK.NS', name: 'Axis Bank', type: 'Stock' }
+    ];
+
+    let autoRefreshInterval = null;
+    let isAutoRefreshing = true;
+
+    // Helper: Format Currency
+    const formatCurrency = (num) => {
+        if (!num) return 'N/A';
+        return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(num);
+    };
+    
+    const formatUSD = (num) => {
+        if (!num) return 'N/A';
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }).format(num);
+    };
+
+    // Helper: Calculate RSI
+    const calculateRSI = (prices, period = 14) => {
+        if (prices.length < period + 1) return 50;
+        
+        let gains = 0, losses = 0;
+        for (let i = prices.length - period; i < prices.length; i++) {
+            const diff = prices[i] - prices[i-1];
+            if (diff >= 0) gains += diff;
+            else losses -= diff;
+        }
+        
+        const avgGain = gains / period;
+        const avgLoss = losses / period;
+        
+        if (avgLoss === 0) return 100;
+        const rs = avgGain / avgLoss;
+        return 100 - (100 / (1 + rs));
+    };
+
+    // Helper: Determine Signal
+    const getSignal = (rsi, currentPrice, sma20, sma50) => {
+        let signal = 'HOLD';
+        let confidence = 0;
+        let reason = [];
+
+        if (rsi < 30) {
+            signal = 'BUY';
+            confidence += 40;
+            reason.push('Oversold');
+        } else if (rsi > 70) {
+            signal = 'SELL';
+            confidence += 40;
+            reason.push('Overbought');
+        }
+
+        if (currentPrice > sma20 && currentPrice > sma50) {
+            if (signal === 'HOLD') signal = 'BUY';
+            confidence += 30;
+            reason.push('Uptrend');
+        } else if (currentPrice < sma20 && currentPrice < sma50) {
+            if (signal === 'HOLD') signal = 'SELL';
+            confidence += 30;
+            reason.push('Downtrend');
+        }
+
+        if (signal === 'BUY' && currentPrice < sma50) confidence -= 20; // Conflict
+        if (signal === 'SELL' && currentPrice > sma50) confidence -= 20; // Conflict
+
+        confidence = Math.min(Math.max(confidence, 10), 90); // Cap between 10-90
+        
+        return { signal, confidence, reason: reason.join(', ') || 'Neutral' };
+    };
+
+    async function fetchYahooData(symbol) {
+        // Using a public CORS proxy to bypass browser restrictions
+        const proxyUrl = 'https://corsproxy.io/?';
+        const yahooUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${symbol}?interval=1d&range=3mo`;
+        
+        try {
+            const response = await fetch(proxyUrl + encodeURIComponent(yahooUrl));
+            if (!response.ok) throw new Error('Network error');
+            const data = await response.json();
+            
+            const result = data.chart.result[0];
+            const quotes = result.indicators.quote[0];
+            const closePrices = quotes.close.filter(p => p !== null);
+            
+            if (closePrices.length < 50) return null;
+
+            const currentPrice = closePrices[closePrices.length - 1];
+            const prevClose = result.meta.previousClose || closePrices[closePrices.length - 2];
+            
+            // Simple SMA Calculation
+            const sma20 = closePrices.slice(-20).reduce((a, b) => a + b, 0) / 20;
+            const sma50 = closePrices.slice(-50).reduce((a, b) => a + b, 0) / 50;
+            
+            const rsi = calculateRSI(closePrices);
+            const signalData = getSignal(rsi, currentPrice, sma20, sma50);
+
+            return {
+                price: currentPrice,
+                change: currentPrice - prevClose,
+                changePercent: ((currentPrice - prevClose) / prevClose) * 100,
+                rsi: rsi.toFixed(2),
+                sma20: sma20.toFixed(2),
+                sma50: sma50.toFixed(2),
+                ...signalData
+            };
+        } catch (error) {
+            console.error(`Error fetching ${symbol}:`, error);
+            return null;
+        }
+    }
+
+    async function fetchMarketData() {
+        const grid = document.getElementById('marketGrid');
+        const status = document.getElementById('statusBar');
+        const btn = document.getElementById('refreshBtn');
+        
+        grid.innerHTML = '<div style="grid-column: 1/-1; text-align:center;"><div class="loading"></div><br>Fetching live market data...</div>';
+        status.textContent = 'Updating data from Yahoo Finance...';
+        btn.disabled = true;
+
+        const promises = TICKERS.map(async (ticker) => {
+            const data = await fetchYahooData(ticker.symbol);
+            return { ...ticker, data };
+        });
+
+        const results = await Promise.all(promises);
+        
+        grid.innerHTML = '';
+        let successCount = 0;
+
+        results.forEach(item => {
+            if (item.data) {
+                successCount++;
+                const card = document.createElement('div');
+                card.className = 'card';
+                
+                const isPositive = item.data.change >= 0;
+                const colorClass = item.data.signal === 'BUY' ? 'signal-buy' : 
+                                   item.data.signal === 'SELL' ? 'signal-sell' : 'signal-hold';
+                
+                const priceDisplay = item.type === 'Crypto' || item.type === 'Commodity' && !item.symbol.endsWith('.NS') 
+                    ? formatUSD(item.data.price) 
+                    : formatCurrency(item.data.price);
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div>
+                            <div class="symbol">${item.name}</div>
+                            <div style="font-size:0.8rem; color:#64748b">${item.symbol}</div>
+                        </div>
+                        <div style="text-align:right">
+                            <div class="price">${priceDisplay}</div>
+                            <div style="color: ${isPositive ? 'var(--buy-color)' : 'var(--sell-color)'}; font-size:0.9rem">
+                                ${isPositive ? '+' : ''}${item.data.change.toFixed(2)} (${item.data.changePercent.toFixed(2)}%)
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px">
+                        <span class="signal-badge ${colorClass}">${item.data.signal}</span>
+                        <span style="font-size:0.8rem; color:#94a3b8">Confidence: ${item.data.confidence}%</span>
+                    </div>
+
+                    <div class="indicators">
+                        <div class="indicator-item">RSI: <strong>${item.data.rsi}</strong></div>
+                        <div class="indicator-item">Trend: <strong>${item.data.reason}</strong></div>
+                        <div class="indicator-item">SMA20: ${item.data.sma20}</div>
+                        <div class="indicator-item">SMA50: ${item.data.sma50}</div>
+                    </div>
+
+                    <div class="confidence">
+                        <div class="confidence-bar" style="width: ${item.data.confidence}%; background-color: ${item.data.signal === 'BUY' ? 'var(--buy-color)' : item.data.signal === 'SELL' ? 'var(--sell-color)' : 'var(--hold-color)'}"></div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            } else {
+                // Silent fail for individual tickers, but could log
+            }
+        });
+
+        if (successCount === 0) {
+            grid.innerHTML = `<div class="error-msg">Failed to fetch data. The public proxy might be busy. Please try again in 30 seconds.<br><small>Note: Free APIs have rate limits.</small></div>`;
+            status.textContent = 'Failed to load data.';
+        } else {
+            status.textContent = `Last updated: ${new Date().toLocaleTimeString()} | Successfully loaded ${successCount}/${TICKERS.length} assets`;
+        }
+
+        btn.disabled = false;
+    }
+
+    function toggleAutoRefresh() {
+        const btn = document.getElementById('autoBtn');
+        if (isAutoRefreshing) {
+            clearInterval(autoRefreshInterval);
+            btn.textContent = '▶️ Resume Auto-Refresh';
+            btn.style.background = '#334155';
+            isAutoRefreshing = false;
+        } else {
+            startAutoRefresh();
+            btn.textContent = '⏸️ Pause Auto-Refresh';
+            btn.style.background = 'var(--accent)';
+            isAutoRefreshing = true;
+        }
+    }
+
+    function startAutoRefresh() {
+        autoRefreshInterval = setInterval(fetchMarketData, 60000); // 60 seconds
+    }
+
+    // Initial Load
+    fetchMarketData();
+    startAutoRefresh();
+
+</script>
+
+</body>
+</html>

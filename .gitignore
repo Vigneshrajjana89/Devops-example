@@ -1,0 +1,40 @@
+```
+# Compressed archives
+*.tar.gz
+
+# JSON data files (if they are auto-generated)
+market_analyzer_system/market_analysis.json
+market_data/market_signals.json
+
+# Environment files
+.env
+.env.local
+*.env.*
+
+# Dependencies
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Build artifacts
+build/
+dist/
+target/
+```
