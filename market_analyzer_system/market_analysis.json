@@ -1,0 +1,2797 @@
+{
+  "timestamp": "2026-05-30T02:12:59.104744",
+  "indian_market": {
+    "indices": {},
+    "stocks": {
+      "buy": [],
+      "sell": [],
+      "hold": [
+        {
+          "asset": "RELIANCE",
+          "timestamp": "2026-05-30T02:13:00.444431",
+          "current_price": 1321.9,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 26.5,
+            "macd": {
+              "line": -6.4676,
+              "signal": -5.7694,
+              "histogram": -0.6981
+            },
+            "bollinger_bands": {
+              "upper": 1346.66,
+              "middle": 1333.54,
+              "lower": 1320.42
+            },
+            "adx": 64.61,
+            "stochastic": {
+              "k": 23.98,
+              "d": 11.88
+            },
+            "moving_averages": {
+              "ema_20": 1333.18,
+              "ema_50": 1342.62,
+              "ema_200": 1354.4,
+              "sma_20": 1333.54,
+              "sma_50": 1345.89
+            },
+            "volume_ratio": 6.04
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 64.6)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.0x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for RELIANCE with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "TCS",
+          "timestamp": "2026-05-30T02:13:00.523333",
+          "current_price": 2256.0,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 22.16,
+            "macd": {
+              "line": -5.5927,
+              "signal": -1.387,
+              "histogram": -4.2057
+            },
+            "bollinger_bands": {
+              "upper": 2322.86,
+              "middle": 2291.25,
+              "lower": 2259.65
+            },
+            "adx": 56.36,
+            "stochastic": {
+              "k": 32.16,
+              "d": 32.71
+            },
+            "moving_averages": {
+              "ema_20": 2285.22,
+              "ema_50": 2288.15,
+              "ema_200": 2295.07,
+              "sma_20": 2291.25,
+              "sma_50": 2284.71
+            },
+            "volume_ratio": 6.45
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 56.4)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.4x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for TCS. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "HDFCBANK",
+          "timestamp": "2026-05-30T02:13:00.599844",
+          "current_price": 747.25,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 21.11,
+            "macd": {
+              "line": -2.8972,
+              "signal": -2.4254,
+              "histogram": -0.4717
+            },
+            "bollinger_bands": {
+              "upper": 761.89,
+              "middle": 754.72,
+              "lower": 747.56
+            },
+            "adx": 30.68,
+            "stochastic": {
+              "k": 42.89,
+              "d": 27.22
+            },
+            "moving_averages": {
+              "ema_20": 753.94,
+              "ema_50": 759.96,
+              "ema_200": 774.28,
+              "sma_20": 754.72,
+              "sma_50": 758.38
+            },
+            "volume_ratio": 6.94
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 30.7)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.9x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for HDFCBANK. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "INFY",
+          "timestamp": "2026-05-30T02:13:00.663461",
+          "current_price": 1156.5,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 6.8,
+            "macd": {
+              "line": -2.6139,
+              "signal": 2.896,
+              "histogram": -5.51
+            },
+            "bollinger_bands": {
+              "upper": 1221.64,
+              "middle": 1194.53,
+              "lower": 1167.42
+            },
+            "adx": 63.26,
+            "stochastic": {
+              "k": 4.9,
+              "d": 14.55
+            },
+            "moving_averages": {
+              "ema_20": 1186.64,
+              "ema_50": 1182.99,
+              "ema_200": 1176.88,
+              "sma_20": 1194.53,
+              "sma_50": 1178.29
+            },
+            "volume_ratio": 6.86
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 63.3)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.9x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for INFY. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "ICICIBANK",
+          "timestamp": "2026-05-30T02:13:00.763011",
+          "current_price": 1259.0,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 24.18,
+            "macd": {
+              "line": -4.4377,
+              "signal": -2.5935,
+              "histogram": -1.8442
+            },
+            "bollinger_bands": {
+              "upper": 1290.4,
+              "middle": 1274.64,
+              "lower": 1258.88
+            },
+            "adx": 38.07,
+            "stochastic": {
+              "k": 25.15,
+              "d": 20.79
+            },
+            "moving_averages": {
+              "ema_20": 1271.66,
+              "ema_50": 1276.56,
+              "ema_200": 1280.51,
+              "sma_20": 1274.64,
+              "sma_50": 1278.0
+            },
+            "volume_ratio": 6.37
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 38.1)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.4x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for ICICIBANK with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "HINDUNILVR",
+          "timestamp": "2026-05-30T02:13:00.844366",
+          "current_price": 2161.5,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 40.15,
+            "macd": {
+              "line": -5.786,
+              "signal": -5.6952,
+              "histogram": -0.0909
+            },
+            "bollinger_bands": {
+              "upper": 2189.85,
+              "middle": 2174.3,
+              "lower": 2158.75
+            },
+            "adx": 50.37,
+            "stochastic": {
+              "k": 57.55,
+              "d": 62.63
+            },
+            "moving_averages": {
+              "ema_20": 2175.35,
+              "ema_50": 2185.62,
+              "ema_200": 2207.88,
+              "sma_20": 2174.3,
+              "sma_50": 2187.93
+            },
+            "volume_ratio": 7.99
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 50.4)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (8.0x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for HINDUNILVR with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "ITC",
+          "timestamp": "2026-05-30T02:13:00.922518",
+          "current_price": 287.8,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 41.12,
+            "macd": {
+              "line": -0.9564,
+              "signal": -1.028,
+              "histogram": 0.0717
+            },
+            "bollinger_bands": {
+              "upper": 289.8,
+              "middle": 288.62,
+              "lower": 287.43
+            },
+            "adx": 35.7,
+            "stochastic": {
+              "k": 56.92,
+              "d": 31.22
+            },
+            "moving_averages": {
+              "ema_20": 288.81,
+              "ema_50": 291.43,
+              "ema_200": 298.82,
+              "sma_20": 288.62,
+              "sma_50": 290.7
+            },
+            "volume_ratio": 4.64
+          },
+          "signals_detail": [
+            [
+              "MACD Bullish",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 35.7)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (4.6x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for ITC. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "SBIN",
+          "timestamp": "2026-05-30T02:13:01.000668",
+          "current_price": 965.0,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 39.55,
+            "macd": {
+              "line": -1.203,
+              "signal": -1.1676,
+              "histogram": -0.0354
+            },
+            "bollinger_bands": {
+              "upper": 969.73,
+              "middle": 965.51,
+              "lower": 961.29
+            },
+            "adx": 28.77,
+            "stochastic": {
+              "k": 54.02,
+              "d": 41.03
+            },
+            "moving_averages": {
+              "ema_20": 965.3,
+              "ema_50": 966.69,
+              "ema_200": 965.13,
+              "sma_20": 965.51,
+              "sma_50": 968.02
+            },
+            "volume_ratio": 5.52
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 28.8)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (5.5x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for SBIN with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "BHARTIARTL",
+          "timestamp": "2026-05-30T02:13:01.062695",
+          "current_price": 1829.0,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 44.71,
+            "macd": {
+              "line": -3.6983,
+              "signal": -4.2619,
+              "histogram": 0.5636
+            },
+            "bollinger_bands": {
+              "upper": 1836.53,
+              "middle": 1831.84,
+              "lower": 1827.14
+            },
+            "adx": 31.27,
+            "stochastic": {
+              "k": 45.58,
+              "d": 46.89
+            },
+            "moving_averages": {
+              "ema_20": 1833.21,
+              "ema_50": 1841.72,
+              "ema_200": 1860.58,
+              "sma_20": 1831.84,
+              "sma_50": 1844.28
+            },
+            "volume_ratio": 6.88
+          },
+          "signals_detail": [
+            [
+              "MACD Bullish",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 31.3)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.9x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for BHARTIARTL. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "BAJFINANCE",
+          "timestamp": "2026-05-30T02:13:01.141234",
+          "current_price": 909.8,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 29.31,
+            "macd": {
+              "line": -4.1474,
+              "signal": -3.043,
+              "histogram": -1.1044
+            },
+            "bollinger_bands": {
+              "upper": 935.95,
+              "middle": 922.7,
+              "lower": 909.46
+            },
+            "adx": 57.1,
+            "stochastic": {
+              "k": 44.48,
+              "d": 33.02
+            },
+            "moving_averages": {
+              "ema_20": 921.4,
+              "ema_50": 926.54,
+              "ema_200": 932.58,
+              "sma_20": 922.7,
+              "sma_50": 927.24
+            },
+            "volume_ratio": 8.58
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 57.1)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (8.6x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for BAJFINANCE with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "KOTAKBANK",
+          "timestamp": "2026-05-30T02:13:01.198758",
+          "current_price": 384.2,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 19.77,
+            "macd": {
+              "line": -0.9765,
+              "signal": -0.505,
+              "histogram": -0.4715
+            },
+            "bollinger_bands": {
+              "upper": 393.03,
+              "middle": 388.55,
+              "lower": 384.07
+            },
+            "adx": 27.45,
+            "stochastic": {
+              "k": 21.95,
+              "d": 22.24
+            },
+            "moving_averages": {
+              "ema_20": 387.62,
+              "ema_50": 388.51,
+              "ema_200": 389.84,
+              "sma_20": 388.55,
+              "sma_50": 388.64
+            },
+            "volume_ratio": 6.77
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 27.5)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.8x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for KOTAKBANK with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "LT",
+          "timestamp": "2026-05-30T02:13:01.262417",
+          "current_price": 4076.5,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 35.03,
+            "macd": {
+              "line": 3.7901,
+              "signal": 9.2424,
+              "histogram": -5.4523
+            },
+            "bollinger_bands": {
+              "upper": 4124.55,
+              "middle": 4102.4,
+              "lower": 4080.25
+            },
+            "adx": 36.58,
+            "stochastic": {
+              "k": 33.22,
+              "d": 34.19
+            },
+            "moving_averages": {
+              "ema_20": 4093.36,
+              "ema_50": 4077.62,
+              "ema_200": 4036.83,
+              "sma_20": 4102.4,
+              "sma_50": 4074.66
+            },
+            "volume_ratio": 4.59
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 36.6)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (4.6x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for LT. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "AXISBANK",
+          "timestamp": "2026-05-30T02:13:01.323503",
+          "current_price": 1291.0,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 30.02,
+            "macd": {
+              "line": -3.3017,
+              "signal": -2.3442,
+              "histogram": -0.9576
+            },
+            "bollinger_bands": {
+              "upper": 1312.18,
+              "middle": 1299.56,
+              "lower": 1286.94
+            },
+            "adx": 31.42,
+            "stochastic": {
+              "k": 35.64,
+              "d": 24.65
+            },
+            "moving_averages": {
+              "ema_20": 1297.6,
+              "ema_50": 1300.88,
+              "ema_200": 1301.09,
+              "sma_20": 1299.56,
+              "sma_50": 1303.09
+            },
+            "volume_ratio": 7.28
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 31.4)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for AXISBANK with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "ASIANPAINT",
+          "timestamp": "2026-05-30T02:13:01.400408",
+          "current_price": 2671.6,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 52.22,
+            "macd": {
+              "line": 2.7363,
+              "signal": 3.3045,
+              "histogram": -0.5682
+            },
+            "bollinger_bands": {
+              "upper": 2704.19,
+              "middle": 2677.7,
+              "lower": 2651.21
+            },
+            "adx": 15.12,
+            "stochastic": {
+              "k": 34.81,
+              "d": 40.25
+            },
+            "moving_averages": {
+              "ema_20": 2679.39,
+              "ema_50": 2674.74,
+              "ema_200": 2670.09,
+              "sma_20": 2677.7,
+              "sma_50": 2676.02
+            },
+            "volume_ratio": 4.4
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 15.1)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (4.4x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for ASIANPAINT. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "MARUTI",
+          "timestamp": "2026-05-30T02:13:01.479406",
+          "current_price": 13200.0,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 41.84,
+            "macd": {
+              "line": -19.6421,
+              "signal": -7.8698,
+              "histogram": -11.7723
+            },
+            "bollinger_bands": {
+              "upper": 13383.19,
+              "middle": 13278.15,
+              "lower": 13173.11
+            },
+            "adx": 38.4,
+            "stochastic": {
+              "k": 50.0,
+              "d": 44.03
+            },
+            "moving_averages": {
+              "ema_20": 13272.69,
+              "ema_50": 13274.23,
+              "ema_200": 13231.83,
+              "sma_20": 13278.15,
+              "sma_50": 13276.3
+            },
+            "volume_ratio": 7.35
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 38.4)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for MARUTI with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "TITAN",
+          "timestamp": "2026-05-30T02:13:01.557909",
+          "current_price": 4110.9,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 42.46,
+            "macd": {
+              "line": -10.0661,
+              "signal": -8.5273,
+              "histogram": -1.5388
+            },
+            "bollinger_bands": {
+              "upper": 4154.07,
+              "middle": 4109.67,
+              "lower": 4065.28
+            },
+            "adx": 37.51,
+            "stochastic": {
+              "k": 62.59,
+              "d": 32.36
+            },
+            "moving_averages": {
+              "ema_20": 4104.36,
+              "ema_50": 4115.24,
+              "ema_200": 4123.13,
+              "sma_20": 4109.67,
+              "sma_50": 4118.65
+            },
+            "volume_ratio": 7.3
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 37.5)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for TITAN with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "BAJAJFINSV",
+          "timestamp": "2026-05-30T02:13:01.643695",
+          "current_price": 1783.6,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 29.09,
+            "macd": {
+              "line": -4.4068,
+              "signal": -2.7703,
+              "histogram": -1.6365
+            },
+            "bollinger_bands": {
+              "upper": 1815.75,
+              "middle": 1799.63,
+              "lower": 1783.51
+            },
+            "adx": 30.98,
+            "stochastic": {
+              "k": 21.07,
+              "d": 26.6
+            },
+            "moving_averages": {
+              "ema_20": 1797.69,
+              "ema_50": 1801.68,
+              "ema_200": 1801.94,
+              "sma_20": 1799.63,
+              "sma_50": 1803.75
+            },
+            "volume_ratio": 7.81
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 31.0)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.8x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for BAJAJFINSV with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "SUNPHARMA",
+          "timestamp": "2026-05-30T02:13:01.735980",
+          "current_price": 1799.2,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 12.52,
+            "macd": {
+              "line": -7.0591,
+              "signal": -2.7699,
+              "histogram": -4.2892
+            },
+            "bollinger_bands": {
+              "upper": 1859.62,
+              "middle": 1834.6,
+              "lower": 1809.59
+            },
+            "adx": 19.71,
+            "stochastic": {
+              "k": 19.29,
+              "d": 13.28
+            },
+            "moving_averages": {
+              "ema_20": 1830.87,
+              "ema_50": 1835.73,
+              "ema_200": 1838.1,
+              "sma_20": 1834.6,
+              "sma_50": 1838.42
+            },
+            "volume_ratio": 7.65
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Stochastic Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "Weak Trend (ADX: 19.7)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (7.6x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for SUNPHARMA. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "ULTRACEMCO",
+          "timestamp": "2026-05-30T02:13:01.821792",
+          "current_price": 11482.0,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 26.41,
+            "macd": {
+              "line": -35.9616,
+              "signal": -21.7171,
+              "histogram": -14.2445
+            },
+            "bollinger_bands": {
+              "upper": 11741.03,
+              "middle": 11622.0,
+              "lower": 11502.97
+            },
+            "adx": 35.4,
+            "stochastic": {
+              "k": 36.31,
+              "d": 36.54
+            },
+            "moving_averages": {
+              "ema_20": 11604.97,
+              "ema_50": 11639.47,
+              "ema_200": 11678.58,
+              "sma_20": 11622.0,
+              "sma_50": 11654.88
+            },
+            "volume_ratio": 7.67
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 35.4)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.7x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for ULTRACEMCO. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "NESTLEIND",
+          "timestamp": "2026-05-30T02:13:01.895730",
+          "current_price": 1443.0,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 61.53,
+            "macd": {
+              "line": -0.4108,
+              "signal": -1.4469,
+              "histogram": 1.036
+            },
+            "bollinger_bands": {
+              "upper": 1437.83,
+              "middle": 1426.88,
+              "lower": 1415.94
+            },
+            "adx": 17.29,
+            "stochastic": {
+              "k": 98.01,
+              "d": 58.56
+            },
+            "moving_averages": {
+              "ema_20": 1427.17,
+              "ema_50": 1428.13,
+              "ema_200": 1430.62,
+              "sma_20": 1426.88,
+              "sma_50": 1430.63
+            },
+            "volume_ratio": 7.16
+          },
+          "signals_detail": [
+            [
+              "MACD Bullish",
+              "BUY",
+              1
+            ],
+            [
+              "Price Above BB Upper",
+              "SELL",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 17.3)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (7.2x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for NESTLEIND. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "WIPRO",
+          "timestamp": "2026-05-30T02:13:01.963887",
+          "current_price": 204.3,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 42.54,
+            "macd": {
+              "line": 0.1618,
+              "signal": 0.2855,
+              "histogram": -0.1237
+            },
+            "bollinger_bands": {
+              "upper": 206.4,
+              "middle": 205.13,
+              "lower": 203.85
+            },
+            "adx": 39.46,
+            "stochastic": {
+              "k": 25.49,
+              "d": 39.23
+            },
+            "moving_averages": {
+              "ema_20": 204.83,
+              "ema_50": 204.69,
+              "ema_200": 205.29,
+              "sma_20": 205.13,
+              "sma_50": 203.96
+            },
+            "volume_ratio": 4.76
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 39.5)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (4.8x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for WIPRO with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "POWERGRID",
+          "timestamp": "2026-05-30T02:13:02.035998",
+          "current_price": 287.7,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 21.9,
+            "macd": {
+              "line": -1.802,
+              "signal": -1.4034,
+              "histogram": -0.3986
+            },
+            "bollinger_bands": {
+              "upper": 298.32,
+              "middle": 293.71,
+              "lower": 289.11
+            },
+            "adx": 76.69,
+            "stochastic": {
+              "k": 22.45,
+              "d": 31.13
+            },
+            "moving_averages": {
+              "ema_20": 293.41,
+              "ema_50": 295.15,
+              "ema_200": 295.53,
+              "sma_20": 293.71,
+              "sma_50": 296.71
+            },
+            "volume_ratio": 7.56
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 76.7)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.6x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for POWERGRID. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "NTPC",
+          "timestamp": "2026-05-30T02:13:02.115434",
+          "current_price": 389.0,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 33.98,
+            "macd": {
+              "line": -1.4975,
+              "signal": -1.1369,
+              "histogram": -0.3606
+            },
+            "bollinger_bands": {
+              "upper": 395.5,
+              "middle": 391.71,
+              "lower": 387.93
+            },
+            "adx": 66.71,
+            "stochastic": {
+              "k": 46.11,
+              "d": 28.32
+            },
+            "moving_averages": {
+              "ema_20": 391.43,
+              "ema_50": 392.61,
+              "ema_200": 391.16,
+              "sma_20": 391.71,
+              "sma_50": 394.3
+            },
+            "volume_ratio": 7.03
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 66.7)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.0x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for NTPC with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "ONGC",
+          "timestamp": "2026-05-30T02:13:02.178723",
+          "current_price": 265.85,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 32.35,
+            "macd": {
+              "line": -1.8188,
+              "signal": -1.9882,
+              "histogram": 0.1693
+            },
+            "bollinger_bands": {
+              "upper": 270.38,
+              "middle": 268.02,
+              "lower": 265.65
+            },
+            "adx": 55.15,
+            "stochastic": {
+              "k": 61.03,
+              "d": 48.15
+            },
+            "moving_averages": {
+              "ema_20": 268.4,
+              "ema_50": 272.53,
+              "ema_200": 281.31,
+              "sma_20": 268.02,
+              "sma_50": 272.48
+            },
+            "volume_ratio": 7.26
+          },
+          "signals_detail": [
+            [
+              "MACD Bullish",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 55.1)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for ONGC. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "TATASTEEL",
+          "timestamp": "2026-05-30T02:13:02.962361",
+          "current_price": 210.19,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 39.15,
+            "macd": {
+              "line": -0.9539,
+              "signal": -0.8072,
+              "histogram": -0.1467
+            },
+            "bollinger_bands": {
+              "upper": 213.45,
+              "middle": 211.24,
+              "lower": 209.03
+            },
+            "adx": 70.21,
+            "stochastic": {
+              "k": 59.93,
+              "d": 25.48
+            },
+            "moving_averages": {
+              "ema_20": 211.18,
+              "ema_50": 212.07,
+              "ema_200": 211.56,
+              "sma_20": 211.24,
+              "sma_50": 213.42
+            },
+            "volume_ratio": 7.73
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 70.2)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.7x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for TATASTEEL with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "JSWSTEEL",
+          "timestamp": "2026-05-30T02:13:03.044824",
+          "current_price": 1284.0,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 33.7,
+            "macd": {
+              "line": -4.6232,
+              "signal": -3.8994,
+              "histogram": -0.7238
+            },
+            "bollinger_bands": {
+              "upper": 1303.19,
+              "middle": 1292.56,
+              "lower": 1281.93
+            },
+            "adx": 49.03,
+            "stochastic": {
+              "k": 43.11,
+              "d": 25.12
+            },
+            "moving_averages": {
+              "ema_20": 1292.23,
+              "ema_50": 1297.01,
+              "ema_200": 1295.09,
+              "sma_20": 1292.56,
+              "sma_50": 1302.82
+            },
+            "volume_ratio": 6.99
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 49.0)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.0x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for JSWSTEEL with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "HINDALCO",
+          "timestamp": "2026-05-30T02:13:03.122240",
+          "current_price": 1133.4,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 35.85,
+            "macd": {
+              "line": -1.058,
+              "signal": 0.7472,
+              "histogram": -1.8052
+            },
+            "bollinger_bands": {
+              "upper": 1153.33,
+              "middle": 1143.32,
+              "lower": 1133.32
+            },
+            "adx": 23.76,
+            "stochastic": {
+              "k": 43.8,
+              "d": 31.44
+            },
+            "moving_averages": {
+              "ema_20": 1142.07,
+              "ema_50": 1137.84,
+              "ema_200": 1111.95,
+              "sma_20": 1143.32,
+              "sma_50": 1144.58
+            },
+            "volume_ratio": 7.09
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 23.8)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (7.1x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for HINDALCO. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "COALINDIA",
+          "timestamp": "2026-05-30T02:13:03.198062",
+          "current_price": 458.3,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 17.24,
+            "macd": {
+              "line": -0.1311,
+              "signal": 0.8692,
+              "histogram": -1.0003
+            },
+            "bollinger_bands": {
+              "upper": 467.71,
+              "middle": 462.61,
+              "lower": 457.51
+            },
+            "adx": 25.11,
+            "stochastic": {
+              "k": 21.15,
+              "d": 9.4
+            },
+            "moving_averages": {
+              "ema_20": 460.98,
+              "ema_50": 459.84,
+              "ema_200": 459.11,
+              "sma_20": 462.61,
+              "sma_50": 456.21
+            },
+            "volume_ratio": 4.22
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 25.1)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (4.2x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for COALINDIA. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "BPCL",
+          "timestamp": "2026-05-30T02:13:03.279442",
+          "current_price": 299.0,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 19.58,
+            "macd": {
+              "line": -1.6011,
+              "signal": -1.0223,
+              "histogram": -0.5788
+            },
+            "bollinger_bands": {
+              "upper": 308.25,
+              "middle": 303.52,
+              "lower": 298.78
+            },
+            "adx": 50.24,
+            "stochastic": {
+              "k": 28.43,
+              "d": 10.54
+            },
+            "moving_averages": {
+              "ema_20": 302.89,
+              "ema_50": 304.35,
+              "ema_200": 305.4,
+              "sma_20": 303.52,
+              "sma_50": 304.99
+            },
+            "volume_ratio": 7.44
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 50.2)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.4x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for BPCL with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "IOC",
+          "timestamp": "2026-05-30T02:13:03.343502",
+          "current_price": 140.8,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 30.86,
+            "macd": {
+              "line": -0.4881,
+              "signal": -0.3077,
+              "histogram": -0.1804
+            },
+            "bollinger_bands": {
+              "upper": 144.24,
+              "middle": 142.5,
+              "lower": 140.77
+            },
+            "adx": 48.97,
+            "stochastic": {
+              "k": 30.35,
+              "d": 35.23
+            },
+            "moving_averages": {
+              "ema_20": 142.37,
+              "ema_50": 142.82,
+              "ema_200": 143.43,
+              "sma_20": 142.5,
+              "sma_50": 142.93
+            },
+            "volume_ratio": 7.33
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 49.0)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for IOC with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "BRITANNIA",
+          "timestamp": "2026-05-30T02:13:03.419192",
+          "current_price": 5230.0,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 33.54,
+            "macd": {
+              "line": -18.3148,
+              "signal": -12.2681,
+              "histogram": -6.0468
+            },
+            "bollinger_bands": {
+              "upper": 5322.74,
+              "middle": 5274.6,
+              "lower": 5226.46
+            },
+            "adx": 29.24,
+            "stochastic": {
+              "k": 46.43,
+              "d": 24.18
+            },
+            "moving_averages": {
+              "ema_20": 5270.26,
+              "ema_50": 5292.28,
+              "ema_200": 5321.15,
+              "sma_20": 5274.6,
+              "sma_50": 5299.89
+            },
+            "volume_ratio": 7.13
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 29.2)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.1x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for BRITANNIA with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "GRASIM",
+          "timestamp": "2026-05-30T02:13:03.481705",
+          "current_price": 3124.6,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 31.19,
+            "macd": {
+              "line": -8.9101,
+              "signal": -7.1907,
+              "histogram": -1.7194
+            },
+            "bollinger_bands": {
+              "upper": 3175.33,
+              "middle": 3146.59,
+              "lower": 3117.84
+            },
+            "adx": 32.84,
+            "stochastic": {
+              "k": 27.1,
+              "d": 21.96
+            },
+            "moving_averages": {
+              "ema_20": 3144.58,
+              "ema_50": 3155.45,
+              "ema_200": 3162.91,
+              "sma_20": 3146.59,
+              "sma_50": 3160.78
+            },
+            "volume_ratio": 5.34
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 32.8)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (5.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for GRASIM with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "CIPLA",
+          "timestamp": "2026-05-30T02:13:03.562743",
+          "current_price": 1401.0,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 28.15,
+            "macd": {
+              "line": -2.4398,
+              "signal": -1.0323,
+              "histogram": -1.4075
+            },
+            "bollinger_bands": {
+              "upper": 1425.51,
+              "middle": 1415.25,
+              "lower": 1404.98
+            },
+            "adx": 22.04,
+            "stochastic": {
+              "k": 41.53,
+              "d": 42.15
+            },
+            "moving_averages": {
+              "ema_20": 1414.84,
+              "ema_50": 1416.53,
+              "ema_200": 1410.94,
+              "sma_20": 1415.25,
+              "sma_50": 1419.43
+            },
+            "volume_ratio": 7.49
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 22.0)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (7.5x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for CIPLA. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "DRREDDY",
+          "timestamp": "2026-05-30T02:13:03.621828",
+          "current_price": 1320.5,
+          "signal": "BUY",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 55.39,
+            "macd": {
+              "line": -2.1863,
+              "signal": -2.3826,
+              "histogram": 0.1964
+            },
+            "bollinger_bands": {
+              "upper": 1322.23,
+              "middle": 1313.98,
+              "lower": 1305.72
+            },
+            "adx": 18.99,
+            "stochastic": {
+              "k": 91.13,
+              "d": 42.49
+            },
+            "moving_averages": {
+              "ema_20": 1314.04,
+              "ema_50": 1318.07,
+              "ema_200": 1319.89,
+              "sma_20": 1313.98,
+              "sma_50": 1320.07
+            },
+            "volume_ratio": 8.19
+          },
+          "signals_detail": [
+            [
+              "MACD Bullish",
+              "BUY",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 19.0)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (8.2x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe2 STRONG BUY signal for DRREDDY with 33.3% confidence. Consider entering long position with stop loss below recent support."
+        },
+        {
+          "asset": "EICHERMOT",
+          "timestamp": "2026-05-30T02:13:03.698237",
+          "current_price": 7212.0,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 43.6,
+            "macd": {
+              "line": -34.9466,
+              "signal": -38.0116,
+              "histogram": 3.065
+            },
+            "bollinger_bands": {
+              "upper": 7304.2,
+              "middle": 7227.28,
+              "lower": 7150.35
+            },
+            "adx": 73.45,
+            "stochastic": {
+              "k": 67.08,
+              "d": 45.93
+            },
+            "moving_averages": {
+              "ema_20": 7234.23,
+              "ema_50": 7289.43,
+              "ema_200": 7344.92,
+              "sma_20": 7227.28,
+              "sma_50": 7311.1
+            },
+            "volume_ratio": 5.59
+          },
+          "signals_detail": [
+            [
+              "MACD Bullish",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 73.4)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (5.6x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for EICHERMOT. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "HEROMOTOCO",
+          "timestamp": "2026-05-30T02:13:03.780052",
+          "current_price": 4930.0,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 22.04,
+            "macd": {
+              "line": -28.3981,
+              "signal": -17.3921,
+              "histogram": -11.006
+            },
+            "bollinger_bands": {
+              "upper": 5102.48,
+              "middle": 5011.35,
+              "lower": 4920.22
+            },
+            "adx": 76.21,
+            "stochastic": {
+              "k": 29.83,
+              "d": 17.95
+            },
+            "moving_averages": {
+              "ema_20": 4997.98,
+              "ema_50": 5018.12,
+              "ema_200": 5027.15,
+              "sma_20": 5011.35,
+              "sma_50": 5034.18
+            },
+            "volume_ratio": 7.5
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 76.2)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.5x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for HEROMOTOCO with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "M&M",
+          "timestamp": "2026-05-30T02:13:03.876882",
+          "current_price": 3064.7,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 35.29,
+            "macd": {
+              "line": -11.9725,
+              "signal": -9.8572,
+              "histogram": -2.1153
+            },
+            "bollinger_bands": {
+              "upper": 3121.75,
+              "middle": 3089.73,
+              "lower": 3057.71
+            },
+            "adx": 45.46,
+            "stochastic": {
+              "k": 61.04,
+              "d": 37.27
+            },
+            "moving_averages": {
+              "ema_20": 3087.6,
+              "ema_50": 3104.15,
+              "ema_200": 3135.63,
+              "sma_20": 3089.73,
+              "sma_50": 3110.16
+            },
+            "volume_ratio": 7.3
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 45.5)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (7.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for M&M with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "TECHM",
+          "timestamp": "2026-05-30T02:13:03.940889",
+          "current_price": 1483.9,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 44.78,
+            "macd": {
+              "line": 4.9258,
+              "signal": 6.1369,
+              "histogram": -1.2111
+            },
+            "bollinger_bands": {
+              "upper": 1494.5,
+              "middle": 1486.41,
+              "lower": 1478.31
+            },
+            "adx": 59.26,
+            "stochastic": {
+              "k": 55.71,
+              "d": 40.18
+            },
+            "moving_averages": {
+              "ema_20": 1484.08,
+              "ema_50": 1473.63,
+              "ema_200": 1449.84,
+              "sma_20": 1486.41,
+              "sma_50": 1472.74
+            },
+            "volume_ratio": 5.9
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 59.3)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (5.9x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for TECHM. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "ADANIENT",
+          "timestamp": "2026-05-30T02:13:04.002224",
+          "current_price": 2940.0,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 46.3,
+            "macd": {
+              "line": -3.0845,
+              "signal": -1.87,
+              "histogram": -1.2145
+            },
+            "bollinger_bands": {
+              "upper": 2963.7,
+              "middle": 2948.03,
+              "lower": 2932.35
+            },
+            "adx": 12.86,
+            "stochastic": {
+              "k": 30.77,
+              "d": 26.37
+            },
+            "moving_averages": {
+              "ema_20": 2949.19,
+              "ema_50": 2944.59,
+              "ema_200": 2867.9,
+              "sma_20": 2948.03,
+              "sma_50": 2960.02
+            },
+            "volume_ratio": 6.95
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 12.9)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (7.0x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for ADANIENT. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "ADANIPORTS",
+          "timestamp": "2026-05-30T02:13:04.077773",
+          "current_price": 1809.2,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 42.92,
+            "macd": {
+              "line": -3.2609,
+              "signal": -3.234,
+              "histogram": -0.0269
+            },
+            "bollinger_bands": {
+              "upper": 1819.67,
+              "middle": 1809.16,
+              "lower": 1798.64
+            },
+            "adx": 17.4,
+            "stochastic": {
+              "k": 54.94,
+              "d": 32.15
+            },
+            "moving_averages": {
+              "ema_20": 1809.35,
+              "ema_50": 1812.77,
+              "ema_200": 1808.12,
+              "sma_20": 1809.16,
+              "sma_50": 1818.41
+            },
+            "volume_ratio": 5.46
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 17.4)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (5.5x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for ADANIPORTS with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "APOLLOHOSP",
+          "timestamp": "2026-05-30T02:13:04.143816",
+          "current_price": 8223.5,
+          "signal": "SELL",
+          "confidence": 50.0,
+          "indicators": {
+            "rsi": 41.3,
+            "macd": {
+              "line": -10.1726,
+              "signal": 0.0007,
+              "histogram": -10.1733
+            },
+            "bollinger_bands": {
+              "upper": 8347.3,
+              "middle": 8280.95,
+              "lower": 8214.6
+            },
+            "adx": 26.07,
+            "stochastic": {
+              "k": 44.55,
+              "d": 37.59
+            },
+            "moving_averages": {
+              "ema_20": 8269.04,
+              "ema_50": 8277.73,
+              "ema_200": 8336.74,
+              "sma_20": 8280.95,
+              "sma_50": 8260.15
+            },
+            "volume_ratio": 6.8
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 26.1)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.8x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for APOLLOHOSP with -50.0% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "DIVISLAB",
+          "timestamp": "2026-05-30T02:13:04.221753",
+          "current_price": 6682.0,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 34.43,
+            "macd": {
+              "line": -17.8985,
+              "signal": -11.5768,
+              "histogram": -6.3218
+            },
+            "bollinger_bands": {
+              "upper": 6790.88,
+              "middle": 6739.8,
+              "lower": 6688.72
+            },
+            "adx": 20.21,
+            "stochastic": {
+              "k": 51.45,
+              "d": 30.09
+            },
+            "moving_averages": {
+              "ema_20": 6737.47,
+              "ema_50": 6755.78,
+              "ema_200": 6792.92,
+              "sma_20": 6739.8,
+              "sma_50": 6769.54
+            },
+            "volume_ratio": 6.22
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "Price Below BB Lower",
+              "BUY",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 20.2)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (6.2x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for DIVISLAB with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        },
+        {
+          "asset": "HCLTECH",
+          "timestamp": "2026-05-30T02:13:04.304841",
+          "current_price": 1183.8,
+          "signal": "HOLD",
+          "confidence": 16.7,
+          "indicators": {
+            "rsi": 48.19,
+            "macd": {
+              "line": 2.952,
+              "signal": 3.713,
+              "histogram": -0.761
+            },
+            "bollinger_bands": {
+              "upper": 1190.93,
+              "middle": 1184.8,
+              "lower": 1178.67
+            },
+            "adx": 23.61,
+            "stochastic": {
+              "k": 41.91,
+              "d": 48.04
+            },
+            "moving_averages": {
+              "ema_20": 1183.19,
+              "ema_50": 1177.35,
+              "ema_200": 1170.41,
+              "sma_20": 1184.8,
+              "sma_50": 1173.81
+            },
+            "volume_ratio": 6.3
+          },
+          "signals_detail": [
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Uptrend",
+              "BUY",
+              1
+            ],
+            [
+              "Above 200 EMA",
+              "BUY",
+              0.5
+            ],
+            [
+              "Weak Trend (ADX: 23.6)",
+              "RANGING",
+              0
+            ],
+            [
+              "High Volume (6.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udfe1 HOLD/NEUTRAL for HCLTECH. Market is consolidating. Wait for clearer signals before taking positions."
+        },
+        {
+          "asset": "INDUSINDBK",
+          "timestamp": "2026-05-30T02:13:04.384124",
+          "current_price": 916.7,
+          "signal": "SELL",
+          "confidence": 33.3,
+          "indicators": {
+            "rsi": 27.89,
+            "macd": {
+              "line": -3.3859,
+              "signal": -3.0262,
+              "histogram": -0.3597
+            },
+            "bollinger_bands": {
+              "upper": 934.06,
+              "middle": 923.04,
+              "lower": 912.02
+            },
+            "adx": 63.36,
+            "stochastic": {
+              "k": 31.27,
+              "d": 30.48
+            },
+            "moving_averages": {
+              "ema_20": 922.23,
+              "ema_50": 925.96,
+              "ema_200": 927.18,
+              "sma_20": 923.04,
+              "sma_50": 929.05
+            },
+            "volume_ratio": 6.29
+          },
+          "signals_detail": [
+            [
+              "RSI Oversold",
+              "BUY",
+              1
+            ],
+            [
+              "MACD Bearish",
+              "SELL",
+              1
+            ],
+            [
+              "EMA Downtrend",
+              "SELL",
+              1
+            ],
+            [
+              "Below 200 EMA",
+              "SELL",
+              0.5
+            ],
+            [
+              "Strong Trend (ADX: 63.4)",
+              "TRENDING",
+              0
+            ],
+            [
+              "High Volume (6.3x)",
+              "CONFIRM",
+              0.5
+            ]
+          ],
+          "recommendation": "\ud83d\udd34 STRONG SELL signal for INDUSINDBK with -33.3% confidence. Consider exiting longs or entering short position with stop loss above recent resistance."
+        }
+      ]
+    }
+  },
+  "commodities": {
+    "bullish": [],
+    "bearish": [],
+    "neutral": []
+  },
+  "forex": {
+    "bullish": [],
+    "bearish": [],
+    "neutral": []
+  },
+  "crypto": {
+    "bullish": [],
+    "bearish": [],
+    "neutral": []
+  },
+  "global_indices": {
+    "bullish": [],
+    "bearish": [],
+    "neutral": []
+  },
+  "scan_duration": "13.19 seconds"
+}

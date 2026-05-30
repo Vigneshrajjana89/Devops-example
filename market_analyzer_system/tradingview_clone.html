@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro Market Analyzer | TradingView Style</title>
+    <style>
+        :root {
+            --bg-dark: #131722;
+            --bg-panel: #1e222d;
+            --bg-hover: #2a2e39;
+            --text-main: #d1d4dc;
+            --text-muted: #787b86;
+            --accent-blue: #2962ff;
+            --bullish: #00c853;
+            --bearish: #ff3d00;
+            --neutral: #787b86;
+            --border: #2a2e39;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
+        
+        body { background-color: var(--bg-dark); color: var(--text-main); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+
+        /* Header */
+        header {
+            height: 50px;
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            justify-content: space-between;
+        }
+        .logo { font-weight: 700; font-size: 18px; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .logo span { color: var(--accent-blue); }
+        .status-bar { font-size: 12px; color: var(--text-muted); display: flex; gap: 15px; }
+        .live-dot { width: 8px; height: 8px; background-color: var(--bullish); border-radius: 50%; display: inline-block; animation: pulse 2s infinite; }
+
+        /* Main Layout */
+        .main-container { display: flex; flex: 1; overflow: hidden; }
+
+        /* Left Sidebar - Watchlist */
+        .watchlist {
+            width: 250px;
+            background-color: var(--bg-panel);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        .panel-header {
+            padding: 10px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+            text-transform: uppercase;
+        }
+        .stock-list { overflow-y: auto; flex: 1; }
+        .stock-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stock-item:hover, .stock-item.active { background-color: var(--bg-hover); }
+        .stock-symbol { font-weight: 600; font-size: 13px; display: block; }
+        .stock-name { font-size: 10px; color: var(--text-muted); display: block; margin-top: 2px; }
+        .stock-price { font-size: 13px; font-weight: 500; text-align: right; }
+        .stock-change { font-size: 11px; text-align: right; margin-top: 2px; }
+        .up { color: var(--bullish); }
+        .down { color: var(--bearish); }
+
+        /* Center - Screener Table */
+        .screener {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--bg-dark);
+        }
+        .table-container { overflow: auto; flex: 1; }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th {
+            position: sticky; top: 0;
+            background-color: var(--bg-panel);
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            text-align: left;
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+        }
+        th:hover { color: var(--text-main); }
+        td {
+            padding: 10px 15px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+            color: var(--text-main);
+        }
+        tr:hover { background-color: var(--bg-hover); cursor: pointer; }
+        
+        .signal-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            min-width: 60px;
+            text-align: center;
+        }
+        .sig-buy { background-color: rgba(0, 200, 83, 0.15); color: var(--bullish); border: 1px solid var(--bullish); }
+        .sig-sell { background-color: rgba(255, 61, 0, 0.15); color: var(--bearish); border: 1px solid var(--bearish); }
+        .sig-hold { background-color: rgba(120, 123, 134, 0.15); color: var(--neutral); border: 1px solid var(--neutral); }
+
+        /* Right Panel - Details */
+        .details-panel {
+            width: 300px;
+            background-color: var(--bg-panel);
+            border-left: 1px solid var(--border);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .detail-card {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 15px;
+        }
+        .detail-title { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; text-transform: uppercase; }
+        .big-price { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+        .gauge-container { display: flex; justify-content: space-between; margin-top: 10px; }
+        .gauge-bar { flex: 1; height: 6px; background: var(--border); margin: 0 2px; border-radius: 3px; overflow: hidden; }
+        .gauge-fill { height: 100%; width: 0%; transition: width 0.5s ease; }
+        .tech-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
+        .tech-val { font-weight: 600; }
+
+        /* Animations */
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+        
+        /* Loading Overlay */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--bg-dark); z-index: 999;
+            display: flex; justify-content: center; align-items: center; flex-direction: column;
+        }
+        .spinner { width: 40px; height: 40px; border: 4px solid var(--bg-panel); border-top: 4px solid var(--accent-blue); border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-text { margin-top: 15px; color: var(--text-muted); font-size: 14px; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loading-text">Fetching Real-Time Market Data...</div>
+        <div style="margin-top:10px; font-size:11px; color:#555;">Connecting to Yahoo Finance & Global APIs</div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <span>⚡</span> ProMarket<span style="font-weight:300">Analyzer</span>
+        </div>
+        <div class="status-bar">
+            <span><span class="live-dot"></span> Market Live</span>
+            <span id="last-update">Updating...</span>
+            <span>NIFTY 50 + Global</span>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Left: Watchlist -->
+        <div class="watchlist">
+            <div class="panel-header">Watchlist (Top Movers)</div>
+            <div class="stock-list" id="watchlist-container">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+
+        <!-- Center: Screener -->
+        <div class="screener">
+            <div class="panel-header" style="background:var(--bg-dark); border-bottom:1px solid var(--border);">
+                Market Scanner & Technical Signals
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Symbol</th>
+                            <th>Price</th>
+                            <th>Change %</th>
+                            <th>RSI (14)</th>
+                            <th>MACD</th>
+                            <th>Trend (200 EMA)</th>
+                            <th>Signal</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody id="screener-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Right: Details -->
+        <div class="details-panel">
+            <div class="detail-card" id="detail-card">
+                <div class="detail-title">Selected Asset</div>
+                <h2 id="d-symbol" style="font-size:20px; margin-bottom:5px;">--</h2>
+                <div id="d-name" style="color:var(--text-muted); font-size:12px; margin-bottom:15px;">--</div>
+                
+                <div class="big-price" id="d-price">--</div>
+                <div id="d-change" style="font-size:14px; margin-bottom:15px;">--</div>
+
+                <div class="detail-title">Technical Gauge</div>
+                <div class="gauge-container">
+                    <div style="font-size:10px; color:var(--bearish); width:30px;">Sell</div>
+                    <div class="gauge-bar"><div class="gauge-fill" id="gauge-fill" style="background:var(--neutral);"></div></div>
+                    <div style="font-size:10px; color:var(--bullish); width:30px; text-align:right;">Buy</div>
+                </div>
+                <div style="text-align:center; margin-top:5px; font-weight:bold;" id="gauge-text">NEUTRAL</div>
+
+                <div style="margin-top:20px; border-top:1px solid var(--border); padding-top:15px;">
+                    <div class="tech-row"><span>RSI (14)</span><span class="tech-val" id="t-rsi">--</span></div>
+                    <div class="tech-row"><span>MACD Signal</span><span class="tech-val" id="t-macd">--</span></div>
+                    <div class="tech-row"><span>200 EMA</span><span class="tech-val" id="t-ema">--</span></div>
+                    <div class="tech-row"><span>Volume</span><span class="tech-val" id="t-vol">--</span></div>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <div class="detail-title">Strategy Note</div>
+                <p style="font-size:12px; color:var(--text-muted); line-height:1.5;">
+                    Signals are generated based on confluence of RSI, MACD crossover, and Price vs 200 EMA. 
+                    <br><br>
+                    <strong>Buy:</strong> RSI > 50, MACD Bullish, Price > 200 EMA.<br>
+                    <strong>Sell:</strong> RSI < 50, MACD Bearish, Price < 200 EMA.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration: List of Stocks to Analyze (NIFTY 50 + Key Midcaps + Global)
+        const TICKERS = [
+            // Indices
+            { sym: "^NSEI", name: "NIFTY 50", type: "INDEX" },
+            { sym: "^BSESN", name: "SENSEX", type: "INDEX" },
+            { sym: "^NSXBANK", name: "BANK NIFTY", type: "INDEX" },
+            { sym: "^GSPC", name: "S&P 500", type: "GLOBAL" },
+            { sym: "^IXIC", name: "NASDAQ", type: "GLOBAL" },
+            
+            // Banks
+            { sym: "HDFCBANK.NS", name: "HDFC Bank", type: "BANK" },
+            { sym: "ICICIBANK.NS", name: "ICICI Bank", type: "BANK" },
+            { sym: "SBIN.NS", name: "SBI", type: "BANK" },
+            { sym: "AXISBANK.NS", name: "Axis Bank", type: "BANK" },
+            { sym: "KOTAKBANK.NS", name: "Kotak Mahindra", type: "BANK" },
+            
+            // IT
+            { sym: "TCS.NS", name: "TCS", type: "IT" },
+            { sym: "INFY.NS", name: "Infosys", type: "IT" },
+            { sym: "HCLTECH.NS", name: "HCL Tech", type: "IT" },
+            { sym: "WIPRO.NS", name: "Wipro", type: "IT" },
+            
+            // Auto
+            { sym: "MARUTI.NS", name: "Maruti Suzuki", type: "AUTO" },
+            { sym: "M&M.NS", name: "Mahindra & Mahindra", type: "AUTO" },
+            { sym: "TATAMOTORS.NS", name: "Tata Motors", type: "AUTO" },
+            
+            // FMCG
+            { sym: "HINDUNILVR.NS", name: "HUL", type: "FMCG" },
+            { sym: "ITC.NS", name: "ITC Ltd", type: "FMCG" },
+            { sym: "BRITANNIA.NS", name: "Britannia", type: "FMCG" },
+            
+            // Energy/Meta
+            { sym: "RELIANCE.NS", name: "Reliance Ind", type: "ENERGY" },
+            { sym: "ONGC.NS", name: "ONGC", type: "ENERGY" },
+            { sym: "ADANIENT.NS", name: "Adani Ent", type: "META" },
+            { sym: "TATASTEEL.NS", name: "Tata Steel", type: "META" },
+            
+            // Pharma
+            { sym: "SUNPHARMA.NS", name: "Sun Pharma", type: "PHARMA" },
+            { sym: "DRREDDY.NS", name: "Dr Reddy's", type: "PHARMA" },
+            { sym: "CIPLA.NS", name: "Cipla", type: "PHARMA" },
+            
+            // Commodities (Via Futures or Proxies if available, using Gold/Silver proxies)
+            { sym: "GC=F", name: "Gold", type: "COMM" },
+            { sym: "SI=F", name: "Silver", type: "COMM" },
+            { sym: "CL=F", name: "Crude Oil", type: "COMM" }
+        ];
+
+        let marketData = [];
+
+        // Utility: Format Currency
+        const formatMoney = (num) => {
+            if (!num && num !== 0) return "--";
+            return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 2 }).format(num).replace('₹', '₹ ');
+        };
+
+        // Utility: Calculate RSI (Simple)
+        function calculateRSI(prices, period = 14) {
+            if (prices.length < period + 1) return 50;
+            let gains = 0, losses = 0;
+            for (let i = prices.length - period; i < prices.length; i++) {
+                const diff = prices[i] - prices[i - 1];
+                if (diff >= 0) gains += diff;
+                else losses -= diff;
+            }
+            const avgGain = gains / period;
+            const avgLoss = losses / period;
+            if (avgLoss === 0) return 100;
+            const rs = avgGain / avgLoss;
+            return 100 - (100 / (1 + rs));
+        }
+
+        // Fetch Data Function (Using Yahoo Finance via AllOrigins Proxy to avoid CORS)
+        async function fetchMarketData() {
+            const promises = TICKERS.map(async (ticker) => {
+                try {
+                    // Using allorigins.win to bypass CORS for Yahoo Finance JSON
+                    const url = `https://api.allorigins.win/get?url=${encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${ticker.sym}?interval=1d&range=1mo`)}`;
+                    const response = await fetch(url);
+                    const data = await response.json();
+                    
+                    if (!data.contents) throw new Error("No data");
+                    const json = JSON.parse(data.contents);
+                    const result = json.chart.result[0];
+                    const meta = result.meta;
+                    const quotes = result.indicators.quote[0];
+                    
+                    const currentPrice = meta.regularMarketPrice || quotes.close[quotes.close.length - 1];
+                    const prevClose = meta.previousClose || quotes.close[quotes.close.length - 2] || currentPrice;
+                    const change = currentPrice - prevClose;
+                    const changePercent = (change / prevClose) * 100;
+                    
+                    // Simple Technicals
+                    const closes = quotes.close.filter(c => c !== null);
+                    const rsi = calculateRSI(closes);
+                    
+                    // Simple EMA 200 Approximation (using last 200 closes if available, else fallback)
+                    const ema200 = closes.length > 200 ? closes.slice(-200).reduce((a,b)=>a+b,0)/200 : currentPrice * 0.95; 
+                    const isAboveEma = currentPrice > ema200;
+
+                    // MACD Logic (Simplified: Difference between short and long MA)
+                    const sma20 = closes.slice(-20).reduce((a,b)=>a+b,0)/20;
+                    const sma50 = closes.slice(-50).reduce((a,b)=>a+b,0)/50;
+                    const macdTrend = sma20 > sma50 ? "Bullish" : "Bearish";
+
+                    // Generate Signal
+                    let signal = "HOLD";
+                    let confidence = 30;
+                    let score = 0;
+
+                    if (rsi > 60 && macdTrend === "Bullish" && isAboveEma) {
+                        signal = "BUY";
+                        confidence = Math.min(95, 60 + (rsi - 60));
+                        score = 1;
+                    } else if (rsi < 40 && macdTrend === "Bearish" && !isAboveEma) {
+                        signal = "SELL";
+                        confidence = Math.min(95, 60 + (40 - rsi));
+                        score = -1;
+                    } else if (rsi > 70) {
+                        signal = "SELL (Overbought)";
+                        confidence = 70;
+                        score = -0.5;
+                    } else if (rsi < 30) {
+                        signal = "BUY (Oversold)";
+                        confidence = 70;
+                        score = 0.5;
+                    }
+
+                    return {
+                        symbol: ticker.sym,
+                        name: ticker.name,
+                        price: currentPrice,
+                        change: change,
+                        changePercent: changePercent,
+                        rsi: rsi.toFixed(2),
+                        macd: macdTrend,
+                        emaStatus: isAboveEma ? "Above" : "Below",
+                        signal: signal.split(' ')[0],
+                        fullSignal: signal,
+                        confidence: confidence.toFixed(1),
+                        score: score,
+                        volume: quotes.vol ? quotes.vol[quotes.vol.length-1] : 0
+                    };
+
+                } catch (e) {
+                    console.warn(`Failed to fetch ${ticker.sym}`, e);
+                    return null;
+                }
+            });
+
+            const results = await Promise.all(promises);
+            marketData = results.filter(r => r !== null);
+            updateUI();
+        }
+
+        function updateUI() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('last-update').innerText = "Last Updated: " + new Date().toLocaleTimeString();
+
+            // Sort by absolute change % for watchlist (Movers)
+            const movers = [...marketData].sort((a,b) => Math.abs(b.changePercent) - Math.abs(a.changePercent));
+            
+            // Render Watchlist
+            const wlContainer = document.getElementById('watchlist-container');
+            wlContainer.innerHTML = '';
+            movers.slice(0, 15).forEach(stock => {
+                const isUp = stock.change >= 0;
+                const div = document.createElement('div');
+                div.className = 'stock-item';
+                div.onclick = () => selectStock(stock.symbol);
+                div.innerHTML = `
+                    <div>
+                        <span class="stock-symbol">${stock.symbol.replace('.NS','')}</span>
+                        <span class="stock-name">${stock.name}</span>
+                    </div>
+                    <div>
+                        <div class="stock-price">${formatMoney(stock.price)}</div>
+                        <div class="stock-change ${isUp ? 'up' : 'down'}">${isUp ? '+' : ''}${stock.changePercent.toFixed(2)}%</div>
+                    </div>
+                `;
+                wlContainer.appendChild(div);
+            });
+
+            // Render Screener Table
+            const tbody = document.getElementById('screener-body');
+            tbody.innerHTML = '';
+            
+            // Sort table by Signal strength (Buy first, then Sell, then Hold)
+            const sortedData = [...marketData].sort((a,b) => b.score - a.score);
+
+            sortedData.forEach(stock => {
+                const tr = document.createElement('tr');
+                tr.onclick = () => selectStock(stock.symbol);
+                
+                let signalClass = 'sig-hold';
+                if(stock.signal === 'BUY') signalClass = 'sig-buy';
+                if(stock.signal === 'SELL') signalClass = 'sig-sell';
+
+                const isUp = stock.change >= 0;
+
+                tr.innerHTML = `
+                    <td style="font-weight:600; color:var(--accent-blue)">${stock.symbol.replace('.NS','')}<br><span style="font-size:10px; color:var(--text-muted); font-weight:400">${stock.name}</span></td>
+                    <td>${formatMoney(stock.price)}</td>
+                    <td class="${isUp ? 'up' : 'down'}" style="font-weight:600">${isUp ? '+' : ''}${stock.changePercent.toFixed(2)}%</td>
+                    <td style="color:${stock.rsi > 70 ? '#ff3d00' : stock.rsi < 30 ? '#00c853' : 'inherit'}">${stock.rsi}</td>
+                    <td>${stock.macd}</td>
+                    <td>${stock.emaStatus}</td>
+                    <td><span class="signal-badge ${signalClass}">${stock.signal}</span></td>
+                    <td>
+                        <div style="display:flex; align-items:center; gap:5px;">
+                            <div style="flex:1; height:4px; background:#333; border-radius:2px; width:50px;">
+                                <div style="height:100%; background:${stock.signal==='BUY'?'#00c853':stock.signal==='SELL'?'#ff3d00':'#787b86'}; width:${stock.confidence}%"></div>
+                            </div>
+                            <span style="font-size:10px">${stock.confidence}%</span>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            // Select first stock by default if none selected
+            if(marketData.length > 0 && !document.querySelector('.stock-item.active')) {
+                selectStock(marketData[0].symbol);
+            }
+        }
+
+        function selectStock(symbol) {
+            const stock = marketData.find(s => s.symbol === symbol);
+            if(!stock) return;
+
+            // Highlight in watchlist
+            document.querySelectorAll('.stock-item').forEach(el => el.classList.remove('active'));
+            // (Simplification: In a real app we'd map DOM elements, here we just update details)
+
+            // Update Details Panel
+            document.getElementById('d-symbol').innerText = stock.symbol.replace('.NS','');
+            document.getElementById('d-name').innerText = stock.name;
+            document.getElementById('d-price').innerText = formatMoney(stock.price);
+            
+            const isUp = stock.change >= 0;
+            const changeEl = document.getElementById('d-change');
+            changeEl.innerText = `${isUp ? '+' : ''}${stock.change.toFixed(2)} (${stock.changePercent.toFixed(2)}%)`;
+            changeEl.className = isUp ? 'up' : 'down';
+
+            // Gauge Logic
+            const gaugeFill = document.getElementById('gauge-fill');
+            const gaugeText = document.getElementById('gauge-text');
+            const score = stock.score; // -1 to 1
+            
+            // Map score -1 (Sell) to 0%, 0 (Hold) to 50%, 1 (Buy) to 100%
+            let percentage = 50 + (score * 50);
+            percentage = Math.max(0, Math.min(100, percentage));
+            
+            gaugeFill.style.width = `${percentage}%`;
+            
+            if(score > 0.2) {
+                gaugeFill.style.background = 'var(--bullish)';
+                gaugeText.innerText = "STRONG BUY";
+                gaugeText.style.color = 'var(--bullish)';
+            } else if (score < -0.2) {
+                gaugeFill.style.background = 'var(--bearish)';
+                gaugeText.innerText = "STRONG SELL";
+                gaugeText.style.color = 'var(--bearish)';
+            } else {
+                gaugeFill.style.background = 'var(--neutral)';
+                gaugeText.innerText = "NEUTRAL / HOLD";
+                gaugeText.style.color = 'var(--neutral)';
+            }
+
+            // Tech Stats
+            document.getElementById('t-rsi').innerText = stock.rsi;
+            document.getElementById('t-macd').innerText = stock.macd;
+            document.getElementById('t-macd').style.color = stock.macd === 'Bullish' ? 'var(--bullish)' : 'var(--bearish)';
+            document.getElementById('t-ema').innerText = stock.emaStatus;
+            document.getElementById('t-vol').innerText = (stock.volume / 1000).toFixed(1) + 'K';
+        }
+
+        // Initial Load
+        fetchMarketData();
+
+        // Auto Refresh every 60 seconds
+        setInterval(fetchMarketData, 60000);
+
+    </script>
+</body>
+</html>

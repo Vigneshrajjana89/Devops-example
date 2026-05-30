@@ -1,0 +1,107 @@
+[
+  {
+    "symbol": "SENSEX",
+    "signal": "SELL",
+    "confidence": 75.0,
+    "price": 74775.74,
+    "change_pct": -0.05,
+    "rsi": 24.49,
+    "macd": -219.1757,
+    "adx": 48.26,
+    "volume_ratio": NaN,
+    "reasons": [
+      "\u2717 Downtrend (Price < SMA20 < SMA50)",
+      "\u2713 RSI Oversold (<30)",
+      "\u2717 Strong downtrend (ADX > 25)"
+    ],
+    "timestamp": "2026-05-30 01:59:36",
+    "buy_score": 1,
+    "sell_score": 3
+  },
+  {
+    "symbol": "BANKNIFTY",
+    "signal": "SELL",
+    "confidence": 95,
+    "price": 54364.6,
+    "change_pct": 0.45,
+    "rsi": 42.92,
+    "macd": -113.0283,
+    "adx": 39.38,
+    "volume_ratio": NaN,
+    "reasons": [
+      "\u2717 Downtrend (Price < SMA20 < SMA50)",
+      "\u2717 Strong downtrend (ADX > 25)"
+    ],
+    "timestamp": "2026-05-30 01:59:36",
+    "buy_score": 0,
+    "sell_score": 3
+  },
+  {
+    "symbol": "GOLD",
+    "signal": "SELL",
+    "confidence": 60.0,
+    "price": 4569.9,
+    "change_pct": -0.03,
+    "rsi": 27.53,
+    "macd": -4.0205,
+    "adx": 32.04,
+    "volume_ratio": 0.89,
+    "reasons": [
+      "\u2717 Downtrend (Price < SMA20 < SMA50)",
+      "\u2713 RSI Oversold (<30)",
+      "\u2713 Stochastic oversold with upward momentum",
+      "\u2717 Strong downtrend (ADX > 25)"
+    ],
+    "timestamp": "2026-05-30 01:59:36",
+    "buy_score": 2,
+    "sell_score": 3
+  },
+  {
+    "symbol": "SILVER",
+    "signal": "SELL",
+    "confidence": 66.67,
+    "price": 75.58,
+    "change_pct": 0.0,
+    "rsi": 33.52,
+    "macd": -0.0729,
+    "adx": 16.63,
+    "volume_ratio": 1.06,
+    "reasons": [
+      "\u2717 Downtrend (Price < SMA20 < SMA50)",
+      "\u2713 Price below Lower BB (Potential bounce)"
+    ],
+    "timestamp": "2026-05-30 01:59:36",
+    "buy_score": 1,
+    "sell_score": 2
+  },
+  {
+    "symbol": "CRUDE_OIL",
+    "signal": "HOLD",
+    "confidence": 0,
+    "price": 87.76,
+    "change_pct": -0.13,
+    "rsi": 50.7,
+    "macd": 0.0789,
+    "adx": 24.78,
+    "volume_ratio": 1.27,
+    "reasons": [],
+    "timestamp": "2026-05-30 01:59:37",
+    "buy_score": 0,
+    "sell_score": 0
+  },
+  {
+    "symbol": "COPPER",
+    "signal": "HOLD",
+    "confidence": 0,
+    "price": 6.39,
+    "change_pct": -0.01,
+    "rsi": 51.51,
+    "macd": -0.0004,
+    "adx": 15.17,
+    "volume_ratio": 0.98,
+    "reasons": [],
+    "timestamp": "2026-05-30 01:59:37",
+    "buy_score": 0,
+    "sell_score": 0
+  }
+]
